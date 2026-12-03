@@ -1,0 +1,8 @@
+.verification/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+localvenv/
+outputtemps/
+*.tmp

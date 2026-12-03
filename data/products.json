@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "name": "aiNOW",
+    "url": "https://ainow.ge/",
+    "title": "aiNOW Product Guide",
+    "subtitle": "AI work starts with a concrete business task",
+    "footer": "ainow.ge"
+  },
+  "groups": [
+    {
+      "name": "Communication",
+      "products": [
+        {"name": "aiCHATS", "url": "https://aichats.ge/", "description": "supported customer channels and human handoff"},
+        {"name": "aiCALL", "url": "https://aicall.ge/", "description": "inbound calls and approved outbound scenarios", "qualification": "pilot"},
+        {"name": "aiBRAIN", "url": "https://aibrain.ge/", "description": "approved business knowledge", "qualification": "pilot"}
+      ]
+    },
+    {
+      "name": "Content and growth",
+      "products": [
+        {"name": "aiCONTENT", "url": "https://aicontent.ge/", "description": "reels, posts, captions and scripts"},
+        {"name": "aiWEB", "url": "https://aiweb.ge/", "description": "website development and maintenance"},
+        {"name": "aiADS", "url": "https://aiads.ge/", "description": "advertising planning and measurement"},
+        {"name": "aiMUSIC", "url": "https://aimusic.ge/", "description": "original-music pilot", "qualification": "pilot"}
+      ]
+    },
+    {
+      "name": "Workspace and people",
+      "products": [
+        {"name": "iAI", "url": "https://iai.ge/", "description": "workspace, with availability marked per feature", "qualification": "features and demos marked individually"},
+        {"name": "aiAPP", "url": "https://aiapp.ge/", "description": "iOS and Android development"},
+        {"name": "vibeCODING", "url": "https://vibecoding.ge/", "description": "repairs existing AI-built applications"},
+        {"name": "aiSTAFF", "url": "https://aistaff.ge/", "description": "recruitment of human AI professionals"}
+      ]
+    },
+    {
+      "name": "Specialist pilots",
+      "products": [
+        {"name": "aiAUDIT", "url": "https://aiaudit.ge/", "description": "diagnostics and scope of a measurable AI task", "qualification": "pilot"},
+        {"name": "aiOFFICE", "url": "https://aioffice.ge/", "description": "internal knowledge workflows", "qualification": "pilot"},
+        {"name": "aiDOCS", "url": "https://aidocs.ge/", "description": "ledger drafts for accountant review", "qualification": "pilot; accountant review"},
+        {"name": "aiJURIST", "url": "https://aijurist.ge/", "description": "legal-source work, drafts for lawyer review", "qualification": "pilot; lawyer review"},
+        {"name": "aiVISION", "url": "https://aivision.ge/", "description": "one agreed event using existing cameras", "qualification": "pilot"},
+        {"name": "aiRADAR", "url": "https://airadar.ge/", "description": "monitoring agreed public sources", "qualification": "pilot"}
+      ]
+    },
+    {
+      "name": "Concepts and demos",
+      "products": [
+        {"name": "aiTAXI", "url": "https://aitaxi.ge/", "description": "pre-launch fleet and dispatch concept", "qualification": "pre-launch concept"},
+        {"name": "aiSMM", "url": "https://aismm.ge/", "description": "unconnected workflow preview", "qualification": "live account connections and publishing not established"},
+        {"name": "aiVIN", "url": "https://aivin.ge/", "description": "static demo, bids and auction APIs unconnected", "qualification": "static demo"}
+      ]
+    }
+  ],
+  "notes": [
+    "* aiCALL, aiBRAIN, and aiMUSIC are pilots.",
+    "iAI features and demos are marked individually.",
+    "Assess each product and its required connections individually."
+  ]
+}
