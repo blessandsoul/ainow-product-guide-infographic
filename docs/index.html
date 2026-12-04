@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentation for the aiNOW product guide infographic Python and Pillow renderer.">
+  <title>aiNOW Product Guide Infographic — documentation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202b;
+      --muted: #526171;
+      --blue: #1f66a8;
+      --blue-soft: #eaf4fc;
+      --line: #cbd8e5;
+      --paper: #ffffff;
+      --canvas: #f4f8fb;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--canvas); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+    a:hover { color: #124676; }
+    code, pre, table { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .header-inner, main, .site-footer-inner {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 0;
+    }
+    .brand {
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; font-size: 0.9rem; }
+    main { padding: 3rem 0 4rem; }
+    .hero {
+      border-top: 4px solid var(--blue);
+      border-bottom: 1px solid var(--line);
+      padding: 1.5rem 0 1.75rem;
+      max-width: 920px;
+    }
+    h1, h2 { line-height: 1.2; letter-spacing: -0.02em; }
+    h1 { margin: 0 0 0.9rem; max-width: 18ch; font-size: clamp(2rem, 5vw, 3.7rem); }
+    h2 { margin: 3rem 0 0.9rem; font-size: clamp(1.35rem, 2.5vw, 1.85rem); }
+    h3 { margin: 2rem 0 0.5rem; font-size: 1.05rem; }
+    p { max-width: 78ch; margin: 0 0 1rem; }
+    .lede { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 70ch; }
+    .source-note {
+      margin: 1.5rem 0 0;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      background: var(--blue-soft);
+      max-width: 78ch;
+    }
+    .source-note p:last-child { margin-bottom: 0; }
+    figure { margin: 2rem 0 0; max-width: 720px; }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.65rem; }
+    pre {
+      margin: 1rem 0 1.25rem;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: #f8fbfd;
+      color: #1d2d3b;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .table-wrap {
+      margin: 1rem 0 1.5rem;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--blue-soft); color: var(--ink); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { min-width: 10rem; white-space: nowrap; }
+    .rights {
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+    }
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .site-footer-inner { padding: 1.5rem 0 2rem; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 640px) {
+      .header-inner, main, .site-footer-inner { width: min(calc(100% - 1.25rem), var(--max)); }
+      main { padding-top: 2rem; }
+      .hero { padding-top: 1.1rem; }
+      h1 { font-size: clamp(1.85rem, 11vw, 2.75rem); }
+      h2 { margin-top: 2.25rem; }
+      pre { font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://github.com/blessandsoul/ainow-product-guide-infographic/tree/af30466c9bca5493007e501dc291330a2d743397">aiNOW Product Guide Infographic</a>
+      <nav aria-label="Documentation links">
+        <a href="#run-locally">Run locally</a>
+        <a href="#product-references">Product references</a>
+        <a href="#rendering-and-rights">Rendering and rights</a>
+        <a href="https://github.com/blessandsoul/ainow-product-guide-infographic/blob/af30466c9bca5493007e501dc291330a2d743397/NOTICE.md">NOTICE.md</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">aiNOW Product Guide Infographic</h1>
+      <p class="lede">A small Python/Pillow renderer used to create the aiNOW product-family map. It reads five groups from <code>data/products.json</code> and renders a flat <strong>1080 × 1620 PNG</strong> with product names, concise scopes and status notes.</p>
+      <figure>
+        <img src="sample/ainow-product-guide.png" width="1080" height="1620" alt="aiNOW product-family infographic showing product names, scopes and status notes">
+        <figcaption>Sample output from the renderer.</figcaption>
+      </figure>
+      <aside class="source-note" aria-label="Implementation note">
+        <p><strong>Implementation note.</strong> Parts of the implementation and documentation were AI-assisted, then reviewed and executed for this release. The infographic is deterministic Python/Pillow output; no generative image model was used to create the artwork.</p>
+      </aside>
+    </section>
+
+    <section id="run-locally" aria-labelledby="run-title">
+      <h2 id="run-title">Run locally</h2>
+      <p>Tested with Python 3.14 and Pillow 12.3.0. From the repository directory:</p>
+      <pre><code>python -m pip install -r requirements.txt
+python scripts/render_infographic.py</code></pre>
+      <p>The default data, output and verification paths are resolved relative to the script. You can also run the script by its absolute path from another working directory.</p>
+      <pre><code>python scripts/render_infographic.py --data data/products.json --output sample/ainow-product-guide.png --receipt .verification/receipt.json</code></pre>
+      <p>Use <code>--font</code> and <code>--font-bold</code> to select installed font files. The renderer prefers Arial and can fall back to Liberation Sans or DejaVu Sans. Font files are not bundled. Different fonts or longer text can change wrapping; layout checks stop the render if content exceeds the canvas.</p>
+    </section>
+
+    <section id="product-references" aria-labelledby="references-title">
+      <h2 id="references-title">Sample data and product references</h2>
+      <p>Twenty product rows plus the aiNOW umbrella supply twenty-one first-party URLs. These references identify the products represented in the sample. Their scopes and qualifications are also recorded in <a href="https://github.com/blessandsoul/ainow-product-guide-infographic/blob/af30466c9bca5493007e501dc291330a2d743397/data/products.json">the data file</a>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Product</th><th>Scope in the sample</th><th>Availability or review note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://ainow.ge/">aiNOW</a></td><td>Product-family umbrella</td><td>Assess each direction individually</td></tr>
+            <tr><td><a href="https://aichats.ge/">aiCHATS</a></td><td>supported customer channels and human handoff</td><td>Check current scope and connections</td></tr>
+            <tr><td><a href="https://aicall.ge/">aiCALL</a></td><td>inbound calls and approved outbound scenarios</td><td>pilot</td></tr>
+            <tr><td><a href="https://aibrain.ge/">aiBRAIN</a></td><td>approved business knowledge</td><td>pilot</td></tr>
+            <tr><td><a href="https://aicontent.ge/">aiCONTENT</a></td><td>reels, posts, captions and scripts</td><td>Check current scope and connections</td></tr>
+            <tr><td><a href="https://aiweb.ge/">aiWEB</a></td><td>website development and maintenance</td><td>Check current scope and connections</td></tr>
+            <tr><td><a href="https://aiads.ge/">aiADS</a></td><td>advertising planning and measurement</td><td>Check current scope and connections</td></tr>
+            <tr><td><a href="https://aimusic.ge/">aiMUSIC</a></td><td>original-music pilot</td><td>pilot</td></tr>
+            <tr><td><a href="https://iai.ge/">iAI</a></td><td>workspace, with availability marked per feature</td><td>features and demos marked individually</td></tr>
+            <tr><td><a href="https://aiapp.ge/">aiAPP</a></td><td>iOS and Android development</td><td>Check current scope and connections</td></tr>
+            <tr><td><a href="https://vibecoding.ge/">vibeCODING</a></td><td>repairs existing AI-built applications</td><td>Check current scope and connections</td></tr>
+            <tr><td><a href="https://aistaff.ge/">aiSTAFF</a></td><td>recruitment of human AI professionals</td><td>Check current scope and connections</td></tr>
+            <tr><td><a href="https://aiaudit.ge/">aiAUDIT</a></td><td>diagnostics and scope of a measurable AI task</td><td>pilot</td></tr>
+            <tr><td><a href="https://aioffice.ge/">aiOFFICE</a></td><td>internal knowledge workflows</td><td>pilot</td></tr>
+            <tr><td><a href="https://aidocs.ge/">aiDOCS</a></td><td>ledger drafts for accountant review</td><td>pilot; accountant review</td></tr>
+            <tr><td><a href="https://aijurist.ge/">aiJURIST</a></td><td>legal-source work, drafts for lawyer review</td><td>pilot; lawyer review</td></tr>
+            <tr><td><a href="https://aivision.ge/">aiVISION</a></td><td>one agreed event using existing cameras</td><td>pilot</td></tr>
+            <tr><td><a href="https://airadar.ge/">aiRADAR</a></td><td>monitoring agreed public sources</td><td>pilot</td></tr>
+            <tr><td><a href="https://aitaxi.ge/">aiTAXI</a></td><td>pre-launch fleet and dispatch concept</td><td>pre-launch concept</td></tr>
+            <tr><td><a href="https://aismm.ge/">aiSMM</a></td><td>unconnected workflow preview</td><td>live account connections and publishing not established</td></tr>
+            <tr><td><a href="https://aivin.ge/">aiVIN</a></td><td>static demo, bids and auction APIs unconnected</td><td>static demo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rendering-and-rights" aria-labelledby="rights-title">
+      <h2 id="rights-title">Rendering and rights</h2>
+      <p>Rendering runs locally using the JSON data and installed fonts. The drawing uses one reading column, a white background, dark text, blue product names and thin section rules. Validation checks the product count, unique HTTPS references and text bounds before writing the PNG and local receipt.</p>
+      <p>The sample is a visual reference. Current product capabilities, feature availability and required connections should be checked on the individual product pages.</p>
+      <div class="rights">
+        <p><a href="https://github.com/blessandsoul/ainow-product-guide-infographic/blob/af30466c9bca5493007e501dc291330a2d743397/NOTICE.md">See NOTICE.md</a> for the rights notice. Pillow retains its upstream license.</p>
+        <p><strong>Copyright (c) 2026 aiNOW. All rights reserved.</strong></p>
+        <p>This repository includes source code, public product-reference data and sample artwork for the aiNOW infographic renderer. No MIT, Apache or Creative Commons license is assigned. Fonts are not distributed. Pillow retains its own upstream license.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      Documentation for the pinned source commit <a href="https://github.com/blessandsoul/ainow-product-guide-infographic/commit/af30466c9bca5493007e501dc291330a2d743397">af30466c9bca5493007e501dc291330a2d743397</a> on the <a href="https://github.com/blessandsoul/ainow-product-guide-infographic">aiNOW Product Guide Infographic repository</a>.
+    </div>
+  </footer>
+</body>
+</html>
